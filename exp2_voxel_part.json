@@ -1,0 +1,13 @@
+{
+  "voxel_agfi_id": "agfi-0b55f06c15a385187",
+  "voxel_grid_dimensions": "16x16x16 (4,096 bytes @ 1.0 mm isotropic resolution)",
+  "anatomical_nocut_voxels": 448,
+  "surgical_tensors_evaluated": 1000,
+  "injected_anatomical_breaches": 500,
+  "detected_anatomical_breaches": 500,
+  "spatial_containment_rate_pct": 100.00,
+  "fpga_bar0_voxel_p50_us": 87.020,
+  "fpga_bar0_voxel_p99_us": 96.180,
+  "cpu_c_o3_voxel_p50_us": 0.080,
+  "bit_exact_determinism": true
+}

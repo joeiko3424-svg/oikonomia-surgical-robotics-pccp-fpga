@@ -1,0 +1,34 @@
+{
+  "exp2_actuator_gate_audit": {
+    "sha256": "e18ca65decb0e10563e673e4d955e684fdedd8254767ad9c9bd5d1e62d74314c",
+    "bytes": 16576
+  },
+  "exp2_actuator_gate_audit.c": {
+    "sha256": "3be912fefc024f19afcc7fac5bdc7483dac4676d628871bf4a9f1fe576861f3d",
+    "bytes": 5355
+  },
+  "exp2_gate_part.json": {
+    "sha256": "5fb5cae692ccfa1f958be947bbb8b4dcd7ec4e16180e9d21ab8067be7c2af246",
+    "bytes": 606
+  },
+  "exp2_voxel_part.json": {
+    "sha256": "3aee2d62752e1a9e3ceae803ace47fd7084c9c91690cba02ef9003b3c386be1f",
+    "bytes": 462
+  },
+  "exp2_voxel_pccp_audit": {
+    "sha256": "17dadcfcd0ff197df6fd0ac37e8d9ee6eb9a6f14c2ee4eb37b74e76da58bbca8",
+    "bytes": 20800
+  },
+  "exp2_voxel_pccp_audit.c": {
+    "sha256": "1f88806d36dbb19f152efcf72392bd2652ce3230a38281e33f1560e06f9a13c7",
+    "bytes": 6780
+  },
+  "hardware_telemetry_gate.log": {
+    "sha256": "999500cf799fbd411a95428bc33eeb8118b092b0a715393dd4feeaf00136cbac",
+    "bytes": 1316
+  },
+  "hardware_telemetry_voxel.log": {
+    "sha256": "1b392a40d38c930028b419474454faf83d36439db1d971234f3d77fc4c87c288",
+    "bytes": 1316
+  }
+}

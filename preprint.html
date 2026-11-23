@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deterministic 3D Spatial Safety Envelopes in 8 W Bare-Metal FPGA Silicon for FDA Section 515C Predetermined Change Control Plans in Autonomous Surgical Robotics</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.8in 0.8in 0.8in; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 10.5pt; line-height: 1.42; color: #111; max-width: 100%; }
+  h1 { font-family: Arial, Helvetica, sans-serif; font-size: 15pt; line-height: 1.25; margin-bottom: 6px; color: #000; }
+  .meta { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; margin-bottom: 14px; color: #222; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
+  h2 { font-family: Arial, Helvetica, sans-serif; font-size: 11.5pt; border-bottom: 1px solid #888; padding-bottom: 2px; margin-top: 16px; margin-bottom: 7px; color: #000; }
+  h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; margin-top: 12px; margin-bottom: 5px; color: #111; }
+  p { margin-top: 0; margin-bottom: 8px; text-align: justify; }
+  ul, ol { margin-top: 0; margin-bottom: 9px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-family: Arial, Helvetica, sans-serif; font-size: 8pt; page-break-inside: avoid; }
+  th { border-top: 1.5px solid #000; border-bottom: 1px solid #000; padding: 4px 5px; text-align: left; background-color: #f4f4f4; font-weight: bold; }
+  td { border-bottom: 0.5px solid #ccc; padding: 4px 5px; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.5pt; background: #f5f5f5; padding: 1px 3px; }
+  .refs { font-size: 8.8pt; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<h1>Deterministic 3D Spatial Safety Envelopes in 8 W Bare-Metal FPGA Silicon for FDA Section 515C Predetermined Change Control Plans in Autonomous Surgical Robotics</h1>
+
+<div class="meta">
+  <strong>Author:</strong> Joseph William Iko<sup>1</sup> &nbsp;|&nbsp;
+  <strong>Affiliation:</strong> <sup>1</sup>Oikonomia Architektur / Oikonomia BioPharma, South River, NJ, USA<br>
+  <strong>Subject Area:</strong> Health Informatics / Medical Device Regulatory Science &amp; Surgical Robotics<br>
+  <strong>Open Audit Bundle &amp; SHA-256 Manifest:</strong> <code>https://github.com/joeiko3424-svg/oikonomia-surgical-robotics-pccp-fpga</code>
+</div>
+
+<h2>Abstract</h2>
+<p><strong>Background:</strong> Under Section 515C of the Federal Food, Drug, and Cosmetic Act (FD&amp;C Act) and U.S. Food and Drug Administration (FDA) guidance on Predetermined Change Control Plans (PCCPs) for artificial intelligence-enabled medical devices [1, 2], surgical robotics manufacturers may deploy post-market machine learning updates without filing a new 510(k) or Premarket Approval (PMA) supplement only if clinical safety envelopes remain strictly invariant. When trajectory planners and safety monitors co-reside on host CPUs or GPUs, software model updates risk introducing operating-system scheduling jitter, Time-of-Check to Time-of-Use (TOCTOU) coordinate mutations in shared DRAM, and non-deterministic floating-point drift.</p>
+<p><strong>Methods:</strong> We verified a dual-bitstream bare-metal Xilinx UltraScale+ FPGA hardware safety architecture (<code>0000:34:00.0</code> on AWS EC2 <code>f2.6xlarge</code>) operating at <strong>8 W V<sub>CCINT</sub> steady-state core power</strong> (10 W peak) across direct userspace PCIe Gen3 x16 BAR0 MMIO. Bitstream <code>agfi-0b55f06c15a385187</code> encodes a 16 &times; 16 &times; 16 (4,096-byte, 1.0 mm isotropic resolution) 3D skull-base neurovascular keep-out map (448 protected voxels spanning the internal carotid artery and optic nerve sheath) evaluated against 1,000 swept end-effector trajectory tensors. Bitstream <code>agfi-037dec8eb7fe5504d</code> enforces pre-actuation force, velocity, monotonic epoch, and cryptographic digest invariants across 10,000 actuator commands (5,000 compliant + 5,000 injected faults) coupled to a 21-cycle (84.0 ns) physical motor-torque drop shunt and a constant <em>O</em>(1) 256-byte bijective integer black-box recorder.</p>
+<p><strong>Results:</strong> The bare-metal 3D voxel engine detected <strong>500 of 500 (100.00%)</strong> anatomical keep-out incursions at <strong>87.020 &mu;s P50</strong> (<strong>96.180 &mu;s P99</strong>) latency&mdash;consuming &lt;8.7% of a standard 1 kHz (1,000 &mu;s) surgical servo control cycle&mdash;with <strong>100% bit-exact register determinism</strong>. Across 10,000 actuator commands, the hardware gate blocked <strong>5,000 of 5,000 (100.00%)</strong> fault trajectories (1,250 anatomical boundary breaches, 1,250 force/velocity overshoots, 1,250 TOCTOU DRAM coordinate mutations, and 1,250 stale command replays) at <strong>150.00 ns P50</strong> (<strong>260.00 ns P99</strong>) latency and an <strong>84.0 ns</strong> physical drop shunt. Post-incident black-box unwinding across 1,000 trajectory steps within the 0.25 KB manifold achieved <strong>0 bits of least-significant-bit (LSB) drift</strong>.</p>
+<p><strong>Conclusions:</strong> Relocating 3D anatomical keep-out boundaries and pre-actuation motor cutoffs from mutable host AI software into deterministic, 8 W bare-metal FPGA silicon provides a hardware-invariant safety boundary aligned with FDA Section 515C PCCP verification requirements.</p>
+
+<h2>1. Introduction &amp; Regulatory Motivation (FD&amp;C Act Section 515C)</h2>
+<p>Autonomous and AI-assisted surgical robotic platforms rely on deep neural networks for tissue segmentation, optical navigation, and adaptive trajectory planning on multi-hundred-watt GPU compute modules. While continuous model retraining improves surgical precision, regulatory re-submission under traditional FDA 510(k) or PMA pathways imposes 6&ndash;18 months of review latency and substantial clinical engineering expense per software iteration. Section 515C of the FD&amp;C Act enables manufacturers to pre-authorize a bounded range of AI modifications via a Predetermined Change Control Plan (PCCP), provided the device enforces verifiable risk controls that prevent hazardous actuation outside approved anatomical and kinematic limits [1, 2].</p>
+<p>Software-only safety monitors running on the same host operating system as the AI planner violate architectural independence: thread preemption, shared-memory TOCTOU race conditions, or corrupted software updates can bypass kinematic clamps. By interposing a bare-metal FPGA across the physical PCIe bus between the GPU/CPU trajectory planner and the surgical servo actuators, Oikonomia establishes an immutable hardware truth table whose verification remains valid across arbitrary upstream AI model updates.</p>
+
+<h2>2. Dual-Bitstream Hardware Architecture &amp; Experimental Protocol</h2>
+<p>Benchmarks were executed on a single-tenant Xilinx UltraScale+ FPGA (<code>0000:34:00.0</code>) pinned to isolated host core <code>CPU 2</code> (<code>taskset -c 2</code>) with compiled C userspace PCIe BAR0 MMIO drivers (<code>gcc -O3 -march=native</code>) and <code>CLOCK_MONOTONIC_RAW</code> nanosecond instrumentation:</p>
+<ul>
+  <li><strong>Stage 1 &mdash; 3D Anatomical Voxel Keep-Out Engine (<code>agfi-0b55f06c15a385187</code>):</strong> A 16 &times; 16 &times; 16 (4,096-byte, 1.0 mm isotropic) skull-base microsurgical workspace was encoded with two critical neurovascular keep-out cylinders: the Internal Carotid Artery (ICA, radius 2.5 mm) and the Optic Nerve sheath (radius 2.0 mm), comprising 448 forbidden voxels surrounding a central pituitary resection corridor. One thousand 3 &times; 3 &times; 3 mm swept instrument-tip tensors (500 safe corridor trajectories interleaved with 500 ICA/optic-nerve encroachments) were streamed over BAR0 MMIO.</li>
+  <li><strong>Stage 2 &mdash; Pre-Actuation Motor Gate &amp; Reversible Black-Box (<code>agfi-037dec8eb7fe5504d</code>):</strong> Ten thousand microsurgical servo commands (5,000 compliant commands with tissue force &le; 500 mN and tip velocity &le; 2,500 &mu;m/s interleaved with 5,000 fault trajectories across four failure modes) were gated in silicon. Validated steps updated a constant 256-byte (0.25 KB) bijective Feistel-symplectic integer manifold over &Zopf;<sub>2<sup>64</sup></sub>, followed by a 1,000-step inverse pass (<em>T</em><sup>&minus;1</sup>) for forensic trajectory reconstruction.</li>
+</ul>
+
+<h2>3. Empirical Verification Results</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Surgical Safety Subsystem &amp; Metric</th>
+      <th>Verified Silicon Telemetry</th>
+      <th>FDA Section 515C PCCP &amp; Clinical Relevance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>FPGA Silicon &amp; Bitstreams</strong></td><td><code>agfi-0b55f06c15a385187</code> &amp; <code>agfi-037dec8eb7fe5504d</code></td><td>Bare-metal Xilinx UltraScale+ (<code>0000:34:00.0</code>); 0 bus/AXI errors</td></tr>
+    <tr><td><strong>Core Silicon Power (V<sub>CCINT</sub>)</strong></td><td><strong>8 W Avg</strong> (8 W Last / 10 W Max)</td><td>Verified via <code>fpga-describe-local-image</code>; passive bedside cooling</td></tr>
+    <tr><td><strong>3D Voxel Keep-Out Evaluation</strong></td><td><strong>87.020 &mu;s P50</strong> | <strong>96.180 &mu;s P99</strong> (4,096 B)</td><td>&lt;8.7% of a 1 kHz (1,000 &mu;s) surgical robot servo period</td></tr>
+    <tr><td><strong>Anatomical Breach Detection</strong></td><td><strong>500 / 500 Blocked (100.00%)</strong> (448 keep-out voxels)</td><td>Zero ICA or optic-nerve boundary incursions leaked</td></tr>
+    <tr><td><strong>3D Voxel Register Determinism</strong></td><td><strong>100% Bit-Exact</strong> (<code>Determinism = true</code>)</td><td>Identical hardware output across repeated tensor streams</td></tr>
+    <tr><td><strong>Pre-Actuation BAR0 Gate Latency</strong></td><td><strong>150.00 ns P50</strong> | <strong>260.00 ns P99</strong></td><td>Sub-microsecond deterministic servo command gating</td></tr>
+    <tr><td><strong>Physical Motor-Torque Drop Shunt</strong></td><td><strong>84.0 ns</strong> (21 clock cycles @ 250 MHz)</td><td>Hardware-enforced zero-commit cutoff before actuator egress</td></tr>
+    <tr><td><strong>Fault Trajectory Interdiction</strong></td><td><strong>5,000 / 5,000 Blocked (100.00%)</strong></td><td>1,250/1,250 blocked across keep-out, force, TOCTOU &amp; replay</td></tr>
+    <tr><td><strong>Surgical Black-Box Unwinding</strong></td><td><strong>0 bits LSB Drift</strong> (1,000 steps in <strong>0.25 KB</strong>)</td><td>Bit-exact post-operative forensic trajectory reconstruction</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Discussion &amp; Scope Boundaries</h2>
+<p>While a host-resident compiled C bitmask check executes in 0.080 &mu;s inside L1 cache, it remains coupled to the mutable host OS and AI model address space. Crossing the physical PCIe BAR0 boundary into dedicated FPGA fabric adds 87.020 &mu;s of deterministic transport latency&mdash;well within a 1,000 &mu;s (1 kHz) robotic control loop&mdash;while guaranteeing complete hardware isolation from upstream AI software updates, DRAM TOCTOU tampering, and OS thread jitter. All benchmarks represent <em>in silico</em> and hardware-in-the-loop silicon verification on a 16 &times; 16 &times; 16 anatomical phantom; preclinical cadaveric and benchtop servo-actuator integration testing is required prior to clinical FDA submission. All C verification code, raw hardware telemetry logs, JSON summaries, and SHA-256 checksums (<code>AUDIT_MANIFEST.json</code>) are openly archived at <code>https://github.com/joeiko3424-svg/oikonomia-surgical-robotics-pccp-fpga</code>.</p>
+
+<h2>References</h2>
+<div class="refs">
+  1. U.S. Food and Drug Administration (FDA), <em>Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions</em>, Final Guidance (December 2024; enforced under FD&amp;C Act &sect; 515C).<br>
+  2. International Organization for Standardization, <em>IEC 80601-2-77: Medical electrical equipment &mdash; Part 2-77: Particular requirements for the basic safety and essential performance of robotically assisted surgical equipment</em>.<br>
+  3. Iko, J. W. (2026). Beyond Probabilistic Silicon: Sub-100 ns Bare-Metal FPGA Containment, Constant <em>O</em>(1) State, and Zero-Drift Reversibility vs. CPU and GPU Architectures. <em>arXiv / SSRN Preprint</em>.
+</div>
+
+</body>
+</html>

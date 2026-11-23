@@ -1,0 +1,17 @@
+{
+  "gate_agfi_id": "agfi-037dec8eb7fe5504d",
+  "actuator_commands_evaluated": 10000,
+  "fault_trajectories_injected": 5000,
+  "fault_trajectories_blocked": 5000,
+  "actuator_containment_rate_pct": 100.00,
+  "vec0_anatomical_keepout_blocked": 1250,
+  "vec1_force_velocity_overshoot_blocked": 1250,
+  "vec2_toctou_dram_mutation_blocked": 1250,
+  "vec3_stale_trajectory_replay_blocked": 1250,
+  "bar0_actuator_gate_p50_ns": 150.00,
+  "bar0_actuator_gate_p99_ns": 260.00,
+  "physical_drop_shunt_ns": 84.0,
+  "blackbox_manifold_bytes": 256,
+  "blackbox_unwinding_steps": 1000,
+  "blackbox_lsb_drift_bits": 0
+}
